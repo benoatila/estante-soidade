@@ -5,22 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Estante Soidade — Um asilo entre as palavras</title>
-
-<meta name="description" content="Um antigo recanto de poesia, saudade, silêncio e memórias.">
+<meta name="description" content="Uma estante de poesia, saudade, silêncio e memórias. Um asilo para almas que em demasia sentem.">
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --verde: #17251c;
-  --verde2: #263b2c;
-  --madeira: #382519;
-  --madeira2: #65452c;
-  --ouro: #b69a67;
-  --ouro2: #d7bd8a;
-  --creme: #e9dcc2;
-  --papel: #d4c09a;
-  --sombra: #0c120e;
+  --verde: #1d3027;
+  --verde-claro: #314638;
+  --madeira: #4b3022;
+  --ouro: #b99a61;
+  --ouro-claro: #d5bc85;
+  --creme: #e9ddc3;
+  --papel: #d8c7a4;
+  --texto: #cdbd9e;
 }
 
 * {
@@ -35,11 +33,11 @@ html {
 
 body {
   background:
-    radial-gradient(ellipse at top, #354b38, #17251c 60%, #0d1510);
+    radial-gradient(ellipse at top, #354b3b 0%, var(--verde) 45%, #121c16 100%);
   color: var(--creme);
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 20px;
-  line-height: 1.8;
+  font-size: 19px;
+  line-height: 1.7;
   overflow-x: hidden;
 }
 
@@ -49,28 +47,132 @@ a {
 }
 
 button {
-  font-family: inherit;
+  font: inherit;
+}
+
+/* PLAYER MUSICAL NO TOPO */
+
+.player-area {
+  padding: 25px 15px 20px;
+  display: flex;
+  justify-content: center;
+  background: rgba(10, 18, 13, 0.55);
+  border-bottom: 1px solid rgba(185,154,97,0.3);
+}
+
+.player-musical {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+  padding: 17px 22px;
+  background:
+    linear-gradient(145deg, #263b2c, #101a13);
+  border: 5px double var(--ouro);
+  outline: 1px solid #725738;
+  outline-offset: 4px;
+  box-shadow:
+    0 8px 25px #0008,
+    inset 0 0 20px #0005;
+}
+
+.player-musical::before {
+  content: "❧";
+  position: absolute;
+  top: -19px;
+  left: 10px;
+  color: var(--ouro-claro);
+  font-size: 25px;
+}
+
+.player-musical::after {
+  content: "❦";
+  position: absolute;
+  bottom: -19px;
+  right: 10px;
+  color: var(--ouro-claro);
+  font-size: 25px;
+}
+
+#controle-musica {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #b69a67, #80613e);
+  color: #17251c;
+  border: 2px double #e5ce9e;
+  border-radius: 50%;
+  font-size: 23px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px #0007;
+  transition: .3s;
+}
+
+#controle-musica:hover {
+  background: #d7bd8a;
+  transform: scale(1.07);
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.player-titulo {
+  font-family: 'Playfair Display', serif;
+  color: var(--ouro-claro);
+  font-size: 17px;
+}
+
+.player-status {
+  color: var(--papel);
+  font-size: 14px;
+  font-style: italic;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+#volume-musica {
+  width: 85px;
+  flex-shrink: 0;
+  accent-color: var(--ouro-claro);
+  cursor: pointer;
+}
+
+.player-legenda {
+  text-align: center;
+  font-size: 14px;
+  color: var(--texto);
+  font-style: italic;
+  margin-top: 13px;
 }
 
 /* CABEÇALHO */
 
 header {
-  padding: 20px 7%;
+  width: 100%;
+  padding: 22px 8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: 20px;
-  background: #101a13;
-  border-bottom: 2px solid var(--ouro);
-  box-shadow: 0 5px 20px #0005;
+  border-bottom: 1px solid rgba(185,154,97,0.25);
+  background: rgba(15,25,19,0.75);
 }
 
 .logo {
   font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  color: var(--ouro2);
-  letter-spacing: 2px;
+  font-size: 25px;
+  color: var(--ouro);
+  letter-spacing: 1px;
 }
 
 nav {
@@ -80,187 +182,140 @@ nav {
 }
 
 nav a {
-  font-size: 18px;
+  font-size: 17px;
   color: var(--creme);
-  transition: .3s;
+  transition: color .3s;
 }
 
 nav a:hover {
-  color: var(--ouro2);
-}
-
-/* MOLDURA ORNAMENTADA */
-
-.moldura {
-  position: relative;
-  border: 3px double var(--ouro);
-  outline: 1px solid #725738;
-  outline-offset: 5px;
-  box-shadow:
-    inset 0 0 30px #0005,
-    0 12px 30px #0006;
-}
-
-.moldura::before,
-.moldura::after {
-  content: "❧";
-  position: absolute;
-  z-index: 2;
-  color: var(--ouro2);
-  font-size: 42px;
-  line-height: 1;
-  text-shadow: 0 2px 5px #000;
-  pointer-events: none;
-}
-
-.moldura::before {
-  top: 7px;
-  left: 10px;
-}
-
-.moldura::after {
-  bottom: 7px;
-  right: 10px;
-  transform: rotate(180deg);
-}
-
-.ornamento {
-  text-align: center;
-  color: var(--ouro2);
-  font-size: 27px;
-  letter-spacing: 8px;
-  margin: 15px 0;
+  color: var(--ouro);
 }
 
 /* BANNER */
 
 .banner {
   position: relative;
-  width: 88%;
-  max-width: 1350px;
-  min-height: 470px;
-  margin: 40px auto;
+  min-height: 440px;
+  margin: 35px auto;
+  width: 90%;
+  max-width: 1250px;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   text-align: center;
-
   background:
-    linear-gradient(#111a1844, #111a18a8),
-    url('1798298332396.jpg') center 55% / cover;
-
+    linear-gradient(rgba(19,30,22,.35), rgba(19,30,22,.7)),
+    url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85')
+    center 55% / cover;
   border: 8px double var(--ouro);
-  outline: 2px solid var(--ouro2);
-  outline-offset: 7px;
-
-  box-shadow: 0 15px 35px #0008;
+  box-shadow: 0 0 25px #0008;
+  outline: 1px solid #d5bc85;
+  outline-offset: 8px;
 }
 
 .banner::before,
 .banner::after {
-  content: "❦ ❧ ❦";
+  content: "❧";
   position: absolute;
-  color: var(--ouro2);
-  font-size: 30px;
-  letter-spacing: 8px;
+  color: var(--ouro);
+  font-size: 42px;
   text-shadow: 0 2px 5px #000;
 }
 
 .banner::before {
-  top: 10px;
-  left: 15px;
+  top: 12px;
+  left: 20px;
 }
 
 .banner::after {
-  bottom: 10px;
-  right: 15px;
+  bottom: 12px;
+  right: 20px;
+  transform: rotate(180deg);
 }
 
-.banner-conteudo {
-  padding: 35px;
-  max-width: 850px;
-  text-shadow: 0 3px 10px #000;
+.banner-content {
+  max-width: 800px;
+  padding: 30px;
+  text-shadow: 0 3px 8px #000;
 }
 
 .banner h1 {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(40px, 7vw, 80px);
-  font-weight: 400;
-  color: #f1dfb9;
-  letter-spacing: 3px;
+  font-size: clamp(40px, 6vw, 72px);
+  color: #f0dfb8;
+  font-weight: 500;
+  letter-spacing: 2px;
 }
 
 .banner p {
-  font-size: 25px;
-  font-style: italic;
-  color: #f0e4cf;
   margin-top: 15px;
+  font-size: 23px;
+  font-style: italic;
+  color: #f1e4ca;
+}
+
+.ornamento {
+  color: var(--ouro);
+  font-size: 25px;
+  letter-spacing: 8px;
+  margin: 10px 0;
 }
 
 /* INTRODUÇÃO */
 
 .introducao {
-  max-width: 900px;
-  margin: 100px auto;
-  padding: 30px;
+  max-width: 850px;
+  margin: 75px auto;
+  padding: 0 25px;
   text-align: center;
 }
 
-h2 {
+.introducao h2,
+.sobre h2 {
   font-family: 'Playfair Display', serif;
-  color: var(--ouro2);
+  font-size: 34px;
+  color: var(--ouro);
   font-weight: 400;
 }
 
-.introducao h2 {
-  font-size: 37px;
-}
-
 .introducao p {
-  margin-top: 25px;
-  font-size: 24px;
+  margin-top: 20px;
+  font-size: 22px;
   font-style: italic;
-  color: var(--papel);
+  color: var(--texto);
 }
 
 /* ESTANTE */
 
 .estante {
   width: 90%;
-  max-width: 1250px;
-  margin: 100px auto;
+  max-width: 1200px;
+  margin: 80px auto;
 }
 
 .titulo-secao {
   text-align: center;
-  font-size: 38px;
+  font-family: 'Playfair Display', serif;
+  color: var(--ouro);
+  font-size: 35px;
+  font-weight: 400;
   margin-bottom: 10px;
 }
 
 .subtitulo-secao {
   text-align: center;
-  color: var(--papel);
   font-style: italic;
-  margin-bottom: 50px;
+  color: var(--texto);
+  margin-bottom: 45px;
 }
-
-/* PRATELEIRA DE MADEIRA */
 
 .livros {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 40px 30px;
-  padding: 35px 30px 45px;
-
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 35px;
+  padding: 30px 25px 45px;
   background:
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      transparent 91%,
-      #24170e 91%,
-      #68472c 95%,
-      #2c1b11 100%
-    );
+    linear-gradient(to bottom, transparent 0%, transparent 91%, #24170e 91%, #68472c 95%, #2c1b11 100%);
 }
 
 .livro {
@@ -268,13 +323,12 @@ h2 {
   cursor: pointer;
   background: var(--madeira);
   padding: 12px;
-
   border: 4px double var(--ouro);
   outline: 1px solid #795a38;
   outline-offset: 4px;
-
   box-shadow: 5px 10px 18px #0008;
   transition: transform .4s, box-shadow .4s;
+  min-width: 0;
 }
 
 .livro:hover,
@@ -293,14 +347,14 @@ h2 {
   text-align: center;
   padding: 20px;
   position: relative;
-  border: 2px solid var(--ouro2);
+  border: 2px solid var(--ouro-claro);
 }
 
 .capa::before,
 .capa::after {
   content: "❦";
   position: absolute;
-  color: var(--ouro2);
+  color: var(--ouro-claro);
   font-size: 30px;
   text-shadow: 0 2px 6px #000;
 }
@@ -325,8 +379,8 @@ h2 {
   background: #142019c9;
   padding: 15px;
   width: 100%;
-  border-top: 1px solid var(--ouro2);
-  border-bottom: 1px solid var(--ouro2);
+  border-top: 1px solid var(--ouro-claro);
+  border-bottom: 1px solid var(--ouro-claro);
 }
 
 .livro p {
@@ -345,11 +399,9 @@ h2 {
   padding: 55px 30px;
   text-align: center;
   position: relative;
-
   border: 4px double var(--ouro);
   outline: 1px solid #80613e;
   outline-offset: 6px;
-
   background: #101b14a8;
 }
 
@@ -357,7 +409,7 @@ h2 {
 .citacao::after {
   content: "❦ ❧ ❦";
   position: absolute;
-  color: var(--ouro2);
+  color: var(--ouro-claro);
   font-size: 26px;
   letter-spacing: 8px;
 }
@@ -382,7 +434,7 @@ h2 {
 .citacao span {
   display: block;
   margin-top: 25px;
-  color: var(--ouro2);
+  color: var(--ouro-claro);
 }
 
 /* ACERCA */
@@ -392,16 +444,10 @@ h2 {
   margin: 100px auto;
   padding: 50px 35px;
   text-align: center;
-
   border: 5px double var(--ouro);
-  outline: 1px solid var(--ouro2);
+  outline: 1px solid var(--ouro-claro);
   outline-offset: 6px;
-
   background: #101b14aa;
-}
-
-.sobre h2 {
-  font-size: 36px;
 }
 
 .sobre p {
@@ -411,7 +457,7 @@ h2 {
 }
 
 .sobre .flor {
-  color: var(--ouro2);
+  color: var(--ouro-claro);
   font-size: 35px;
   margin-top: 25px;
 }
@@ -430,7 +476,7 @@ footer {
 footer .marca {
   font-family: 'Playfair Display', serif;
   font-size: 30px;
-  color: var(--ouro2);
+  color: var(--ouro-claro);
 }
 
 footer p {
@@ -438,14 +484,14 @@ footer p {
   font-style: italic;
 }
 
-/* JANELA DOS ESCRITOS */
+/* JANELA DOS POEMAS */
 
 .modal {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: #050805eF;
+  background: #050805ef;
   align-items: center;
   justify-content: center;
   padding: 20px;
@@ -462,20 +508,19 @@ footer p {
   max-height: 90vh;
   overflow-y: auto;
   padding: 50px 35px;
-
   background:
     radial-gradient(ellipse at top, #354b38, #17251c 80%);
-
   border: 8px double var(--ouro);
-  outline: 2px solid var(--ouro2);
+  outline: 2px solid var(--ouro-claro);
   outline-offset: 5px;
-
   box-shadow: 0 0 35px #000;
   text-align: center;
 }
 
 .modal-conteudo h2 {
+  font-family: 'Playfair Display', serif;
   font-size: 38px;
+  color: var(--ouro);
   margin-bottom: 30px;
 }
 
@@ -491,7 +536,7 @@ footer p {
   margin-top: 35px;
   padding: 12px 30px;
   background: transparent;
-  color: var(--ouro2);
+  color: var(--ouro-claro);
   border: 2px double var(--ouro);
   cursor: pointer;
   font-size: 20px;
@@ -503,119 +548,17 @@ footer p {
   color: var(--verde);
 }
 
-/* PLAYER MUSICAL */
-
-.player-musical {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 2000;
-
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  width: 310px;
-  max-width: calc(100vw - 30px);
-  padding: 12px 15px;
-
-  background:
-    linear-gradient(145deg, #263b2c, #101a13);
-
-  border: 3px double var(--ouro);
-  outline: 1px solid #725738;
-  outline-offset: 3px;
-
-  box-shadow:
-    0 8px 25px #000a,
-    inset 0 0 20px #0005;
-}
-
-.player-musical::before {
-  content: "❧";
-  position: absolute;
-  top: -17px;
-  left: 8px;
-  color: var(--ouro2);
-  font-size: 23px;
-  pointer-events: none;
-}
-
-.player-musical::after {
-  content: "❦";
-  position: absolute;
-  bottom: -16px;
-  right: 8px;
-  color: var(--ouro2);
-  font-size: 23px;
-  pointer-events: none;
-}
-
-#controle-musica {
-  flex-shrink: 0;
-  width: 43px;
-  height: 43px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: linear-gradient(145deg, #b69a67, #80613e);
-  color: #17251c;
-
-  border: 2px double #e5ce9e;
-  border-radius: 50%;
-
-  font-size: 23px;
-  cursor: pointer;
-
-  box-shadow: 0 3px 8px #0007;
-  transition: .3s;
-}
-
-#controle-musica:hover {
-  background: #d7bd8a;
-  transform: scale(1.07);
-}
-
-.player-info {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  line-height: 1.2;
-}
-
-.player-titulo {
-  font-family: 'Playfair Display', serif;
-  color: var(--ouro2);
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-.player-status {
-  color: var(--papel);
-  font-size: 13px;
-  font-style: italic;
-  margin-top: 4px;
-}
-
-#volume-musica {
-  width: 60px;
-  flex-shrink: 0;
-  accent-color: var(--ouro2);
-  cursor: pointer;
-}
-
-/* CELULAR */
+/* CELULAR E TABLET */
 
 @media (max-width: 800px) {
   header {
     flex-direction: column;
+    padding: 20px;
   }
 
   nav {
     justify-content: center;
+    gap: 15px;
   }
 
   .banner {
@@ -623,7 +566,7 @@ footer p {
   }
 
   .livros {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0,1fr));
     gap: 25px;
     padding: 25px 15px 35px;
   }
@@ -636,6 +579,28 @@ footer p {
 @media (max-width: 520px) {
   body {
     font-size: 18px;
+  }
+
+  .player-musical {
+    padding: 13px;
+    gap: 10px;
+  }
+
+  #controle-musica {
+    width: 42px;
+    height: 42px;
+  }
+
+  #volume-musica {
+    width: 55px;
+  }
+
+  .player-titulo {
+    font-size: 15px;
+  }
+
+  .player-status {
+    font-size: 12px;
   }
 
   .banner {
@@ -686,63 +651,63 @@ footer p {
   .poema {
     font-size: 21px;
   }
-
-  .player-musical {
-    right: 12px;
-    bottom: 12px;
-    width: 290px;
-    padding: 10px 12px;
-    gap: 10px;
-  }
-
-  #controle-musica {
-    width: 39px;
-    height: 39px;
-  }
-
-  .player-titulo {
-    font-size: 14px;
-  }
-
-  #volume-musica {
-    width: 48px;
-  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- MÚSICA DO RECANTO -->
+<!-- PLAYER MUSICAL -->
 
-<audio id="musica-estante" loop preload="none">
-  <source src="Estante%20Soidade%20%E2%80%94%20A%20Alma%20entre%20as%20P%C3%A1ginas.mp3" type="audio/mpeg">
+<section class="player-area">
+  <div style="width:100%;max-width:560px;">
+
+    <div class="player-musical" aria-label="Reprodutor musical">
+
+      <button id="controle-musica"
+        type="button"
+        aria-label="Reproduzir música"
+        title="Reproduzir música">
+        ♫
+      </button>
+
+      <div class="player-info">
+        <span class="player-titulo">A Alma entre as Páginas</span>
+        <span class="player-status" id="estado-musica" aria-live="polite">
+          Silêncio e poesia
+        </span>
+      </div>
+
+      <input type="range"
+        id="volume-musica"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.35"
+        aria-label="Volume da música"
+        title="Volume">
+    </div>
+
+    <p class="player-legenda">
+      ❦ Uma melodia para acompanhar vossa leitura ❦
+    </p>
+
+  </div>
+</section>
+
+<!-- ÁUDIO -->
+
+<audio id="musica-estante"
+  preload="metadata"
+  loop
+  playsinline>
+  <source
+    src="./Estante%20Soidade%20%E2%80%94%20A%20Alma%20entre%20as%20P%C3%A1ginas.mp3"
+    type="audio/mpeg">
+  Vosso navegador não suporta a reprodução deste áudio.
 </audio>
 
-<div class="player-musical moldura" aria-label="Reprodutor musical">
-  <button
-    id="controle-musica"
-    aria-label="Reproduzir música"
-    title="Reproduzir música"
-    type="button">
-    ♫
-  </button>
-
-  <div class="player-info">
-    <span class="player-titulo">A Alma entre as Páginas</span>
-    <span class="player-status" id="estado-musica">Silêncio e poesia</span>
-  </div>
-
-  <input
-    type="range"
-    id="volume-musica"
-    min="0"
-    max="1"
-    step="0.05"
-    value="0.35"
-    aria-label="Volume da música"
-    title="Volume">
-</div>
+<!-- CABEÇALHO -->
 
 <header>
   <a class="logo" href="#inicio">❦ Estante Soidade ❦</a>
@@ -757,8 +722,10 @@ footer p {
 
 <main>
 
-<section class="banner moldura" id="inicio">
-  <div class="banner-conteudo">
+<!-- BANNER -->
+
+<section class="banner" id="inicio">
+  <div class="banner-content">
     <div class="ornamento">❦ ✧ ❦</div>
 
     <h1>Estante Soidade</h1>
@@ -771,6 +738,8 @@ footer p {
     <div class="ornamento">❧ ❦ ❧</div>
   </div>
 </section>
+
+<!-- INTRODUÇÃO -->
 
 <section class="introducao">
   <div class="ornamento">✧ ❦ ✧</div>
@@ -787,6 +756,8 @@ footer p {
 
   <div class="ornamento">❧</div>
 </section>
+
+<!-- ESTANTE -->
 
 <section class="estante" id="estante">
 
@@ -843,7 +814,9 @@ footer p {
   </div>
 </section>
 
-<section class="citacao moldura" id="pensamento">
+<!-- CITAÇÃO -->
+
+<section class="citacao" id="pensamento">
   <p>
     “Há dores que não clamam,<br>
     saudades que não dormem<br>
@@ -854,7 +827,9 @@ footer p {
   <span>— Fragmento de um coração errante</span>
 </section>
 
-<section class="sobre moldura" id="sobre">
+<!-- ACERCA -->
+
+<section class="sobre" id="sobre">
 
   <div class="ornamento">❦ ✧ ❦</div>
 
@@ -880,21 +855,23 @@ footer p {
 
 </main>
 
+<!-- RODAPÉ -->
+
 <footer>
   <div class="ornamento">❦ ✧ ❦</div>
 
   <div class="marca">Estante Soidade</div>
 
   <p>Feito de palavras, saudades e silêncios.</p>
-
   <p>Que o tempo seja brando convosco.</p>
-
   <p>© 2026 — Todos os escritos guardados neste recanto.</p>
 </footer>
 
+<!-- JANELA DOS POEMAS -->
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
 
-  <div class="modal-conteudo moldura">
+  <div class="modal-conteudo">
 
     <div class="ornamento">❦ ✧ ❦</div>
 
@@ -909,148 +886,120 @@ footer p {
     <div class="ornamento">❧ ❧ ❧</div>
 
   </div>
-
 </div>
 
 <script>
-const obras = {
 
-floresta: {
-titulo: "Poemas da Floresta",
-texto: `No seio da mata, onde o vento repousa,
-jaz um segredo que a noite não ousa contar.
-As folhas murmuram lembranças antigas,
-e a lua se inclina para as escutar.
+/* SISTEMA MUSICAL */
 
-Ó bosque silente, guardião dos meus ais,
-acolhe esta alma cansada de andar.
-Que entre teus ramos, teus ermos e flores,
-eu possa enfim repousar.`
-},
+const musica = document.getElementById("musica-estante");
+const controle = document.getElementById("controle-musica");
+const estadoMusica = document.getElementById("estado-musica");
+const volume = document.getElementById("volume-musica");
 
-silencio: {
-titulo: "Cartas ao Silêncio",
-texto: `Escrevo-te, silêncio, por não saber a quem mais.
-As palavras que guardo pesam-me no peito,
-e aquelas que digo perdem-se alhures.
+musica.volume = 0.35;
 
-Se acaso me ouvisses,
-saberias quantas noites
-me fizeste companhia.
-
-Não peço resposta,
-nem promessa,
-nem lume que vença a escuridão.
-
-Peço tão somente
-que permaneças.`
-},
-
-memorias: {
-titulo: "Memórias Perdidas",
-texto: `Há um tempo que já não me pertence,
-uma casa que o vento levou,
-um riso que mora distante
-e um abraço que nunca mais voltou.
-
-Ainda assim, quando a tarde declina,
-e o céu se veste de ouro e saudade,
-tudo retorna por breve instante,
-como se jamais houvesse partido.
-
-Ó lembrança, doce tormento,
-por que te escondes
-e tornas a mim?`
-},
-
-sonhos: {
-titulo: "Sonhos Inacabados",
-texto: `Guardei meus sonhos num velho baú,
-entre cartas, suspiros e flores.
-Havia neles um mundo por vir,
-uma promessa de outros amores.
-
-Mas o tempo, senhor sem piedade,
-fechou-lhes as portas do amanhecer.
-E ainda hoje, em minha soidade,
-há sonhos que anseiam viver.
-
-Quiçá um dia, quando a noite findar,
-eu torne a abrir aquele baú,
-e veja os sonhos, enfim, despertar.`
-},
-
-jardim: {
-titulo: "O Jardim do Tempo",
-texto: `Plantei no jardim uma rosa,
-e dei-lhe por nome lembrança.
-Cresceu entre tardes silenciosas,
-regada de dor e esperança.
-
-O tempo passou por seus ramos,
-levando as folhas e a cor.
-Mas mesmo entre os dias profanos,
-restou-lhe o perfume do amor.
-
-Há flores que nunca fenecem,
-nem quando o mundo se desfaz.
-São aquelas que em nós florescem
-e não tornam jamais para trás.`
-},
-
-estrelas: {
-titulo: "Entre Estrelas",
-texto: `Se eu pudesse falar às estrelas,
-dir-lhes-ia o que não digo ao mundo.
-Que há um vazio entre minhas janelas,
-e um anelo profundo, profundo.
-
-Talvez uma delas me ouvisse,
-talvez me guardasse o segredo.
-E quando a noite se abrisse,
-eu já não temesse o degredo.
-
-Pois mesmo perdido na vastidão,
-mesmo sem rumo ou morada,
-há lume no fundo do coração
-de uma alma que espera ser achada.`
+function atualizarBotao(tocando) {
+  if (tocando) {
+    controle.textContent = "Ⅱ";
+    controle.setAttribute("aria-label", "Pausar música");
+    controle.title = "Pausar música";
+  } else {
+    controle.textContent = "♫";
+    controle.setAttribute("aria-label", "Reproduzir música");
+    controle.title = "Reproduzir música";
+  }
 }
 
-};
+function explicarErro(erro) {
+  console.error("Erro ao reproduzir áudio:", erro.name, erro.message);
 
-const modal = document.getElementById("modal");
-const titulo = document.getElementById("titulo-modal");
-const texto = document.getElementById("texto-modal");
-const fechar = document.getElementById("botao-fechar");
+  if (erro.name === "NotAllowedError") {
+    estadoMusica.textContent =
+      "O navegador impediu a reprodução. Toque novamente.";
+  } else if (erro.name === "NotSupportedError") {
+    estadoMusica.textContent =
+      "Formato de áudio não suportado pelo navegador.";
+  } else {
+    estadoMusica.textContent =
+      erro.name + ": " + erro.message;
+  }
 
-function abrirLivro(id) {
-  const obra = obras[id];
-  if (!obra) return;
-
-  titulo.textContent = obra.titulo;
-  texto.textContent = obra.texto;
-  modal.classList.add("aberto");
-  document.body.style.overflow = "hidden";
+  atualizarBotao(false);
 }
 
-function fecharLivro() {
-  modal.classList.remove("aberto");
-  document.body.style.overflow = "";
-}
+controle.addEventListener("click", function() {
 
-document.querySelectorAll(".livro").forEach(livro => {
-  livro.addEventListener("click", () => {
-    abrirLivro(livro.dataset.livro);
-  });
+  if (!musica.paused) {
+    musica.pause();
+    estadoMusica.textContent = "Melodia em repouso";
+    atualizarBotao(false);
+    return;
+  }
 
-  livro.addEventListener("keydown", evento => {
-    if (evento.key === "Enter" || evento.key === " ") {
-      evento.preventDefault();
-      abrirLivro(livro.dataset.livro);
-    }
-  });
+  estadoMusica.textContent = "A preparar a melodia…";
+
+  /* A reprodução é chamada diretamente no clique do usuário */
+  const tentativa = musica.play();
+
+  if (tentativa !== undefined) {
+    tentativa.then(function() {
+      estadoMusica.textContent = "A melodia acompanha vossa leitura";
+      atualizarBotao(true);
+    }).catch(function(erro) {
+      explicarErro(erro);
+    });
+  }
 });
 
-fechar.addEventListener("click", fecharLivro);
+volume.addEventListener("input", function() {
+  musica.volume = Number(volume.value);
+});
 
-modal.addEventListener("click", e
+musica.addEventListener("playing", function() {
+  estadoMusica.textContent = "A melodia acompanha vossa leitura";
+  atualizarBotao(true);
+});
+
+musica.addEventListener("pause", function() {
+  atualizarBotao(false);
+});
+
+musica.addEventListener("waiting", function() {
+  estadoMusica.textContent = "A carregar a melodia…";
+});
+
+musica.addEventListener("canplay", function() {
+  if (musica.paused) {
+    estadoMusica.textContent = "Pronta para ser ouvida";
+  }
+});
+
+musica.addEventListener("ended", function() {
+  estadoMusica.textContent = "A melodia terminou";
+  atualizarBotao(false);
+});
+
+musica.addEventListener("error", function() {
+
+  const erro = musica.error;
+
+  if (!erro) {
+    estadoMusica.textContent = "Erro desconhecido ao carregar áudio";
+    return;
+  }
+
+  console.error("Erro de mídia:", erro.code, erro.message);
+
+  switch (erro.code) {
+    case 1:
+      estadoMusica.textContent = "Carregamento do áudio interrompido";
+      break;
+    case 2:
+      estadoMusica.textContent = "Falha de rede ao carregar o áudio";
+      break;
+    case 3:
+      estadoMusica.textContent = "Falha ao decodificar o áudio";
+      break;
+    case 4:
+      estadoM

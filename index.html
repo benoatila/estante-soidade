@@ -2,711 +2,767 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Estante Soidade — Um asilo entre as palavras</title>
-
-  <meta name="description" content="Uma estante de poesia, saudade, silêncio e memórias. Um asilo para almas que em demasia sentem.">
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
-
-    :root {
-      --verde: #1d3027;
-      --verde-claro: #314638;
-      --madeira: #4b3022;
-      --madeira-clara: #65442e;
-      --ouro: #b99a61;
-      --creme: #e9ddc3;
-      --papel: #d8c7a4;
-      --sombra: #111a15;
-      --texto: #cdbd9e;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background:
-        radial-gradient(ellipse at top, #354b3b 0%, var(--verde) 45%, #121c16 100%);
-      color: var(--creme);
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 19px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    /* Cabeçalho */
-
-    header {
-      width: 100%;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      border-bottom: 1px solid rgba(185, 154, 97, 0.25);
-      background: rgba(15, 25, 19, 0.75);
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 25px;
-      color: var(--ouro);
-      letter-spacing: 1px;
-    }
-
-    nav {
-      display: flex;
-      gap: 25px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      font-size: 17px;
-      color: var(--creme);
-      transition: color 0.3s;
-    }
-
-    nav a:hover {
-      color: var(--ouro);
-    }
-
-    /* Banner */
-
-    .banner {
-      position: relative;
-      min-height: 440px;
-      margin: 35px auto;
-      width: 90%;
-      max-width: 1250px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      background:
-        linear-gradient(rgba(19, 30, 22, 0.35), rgba(19, 30, 22, 0.7)),
-        url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85')
-        center 55% / cover;
-      border: 8px double var(--ouro);
-      box-shadow: 0 0 25px #0008;
-      outline: 1px solid #d5bc85;
-      outline-offset: 8px;
-    }
-
-    .banner::before,
-    .banner::after {
-      content: "❧";
-      position: absolute;
-      color: var(--ouro);
-      font-size: 42px;
-      text-shadow: 0 2px 5px #000;
-    }
-
-    .banner::before {
-      top: 12px;
-      left: 20px;
-    }
-
-    .banner::after {
-      bottom: 12px;
-      right: 20px;
-      transform: rotate(180deg);
-    }
-
-    .banner-content {
-      max-width: 800px;
-      padding: 30px;
-      text-shadow: 0 3px 8px #000;
-    }
-
-    .banner h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(40px, 6vw, 72px);
-      color: #f0dfb8;
-      font-weight: 500;
-      letter-spacing: 2px;
-    }
-
-    .banner p {
-      margin-top: 15px;
-      font-size: 23px;
-      font-style: italic;
-      color: #f1e4ca;
-    }
-
-    .ornamento {
-      color: var(--ouro);
-      font-size: 25px;
-      letter-spacing: 8px;
-      margin: 10px 0;
-    }
-
-    /* Introdução */
-
-    .introducao {
-      max-width: 850px;
-      margin: 75px auto;
-      padding: 0 25px;
-      text-align: center;
-    }
-
-    .introducao h2,
-    .sobre h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 34px;
-      color: var(--ouro);
-      font-weight: 400;
-    }
-
-    .introducao p {
-      margin-top: 20px;
-      font-size: 22px;
-      font-style: italic;
-      color: var(--texto);
-    }
-
-    /* Estante */
-
-    .estante {
-      width: 90%;
-      max-width: 1200px;
-      margin: 80px auto;
-    }
-
-    .titulo-secao {
-      text-align: center;
-      font-family: 'Playfair Display', serif;
-      color: var(--ouro);
-      font-size: 35px;
-      font-weight: 400;
-      margin-bottom: 10px;
-    }
-
-    .subtitulo-secao {
-      text-align: center;
-      font-style: italic;
-      color: var(--texto);
-      margin-bottom: 45px;
-    }
-
-    .livros {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 35px;
-      padding: 30px 25px 0;
-      background:
-        linear-gradient(to bottom, transparent 0%, transparent 82%, #25180f 82%, #533923 87%, #342116 100%);
-    }
-
-    .livro {
-      position: relative;
-      cursor: pointer;
-      background: var(--madeira);
-      padding: 12px;
-      border: 3px solid #8d6940;
-      outline: 1px solid #b99a61;
-      outline-offset: 4px;
-      box-shadow: 5px 8px 12px #0008;
-      transition: transform 0.35s, box-shadow 0.35s;
-      min-width: 0;
-    }
-
-    .livro:hover {
-      transform: translateY(-8px);
-      box-shadow: 5px 15px 25px #0009;
-    }
-
-    .capa {
-      height: 290px;
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      border: 2px solid #c1a36b;
-      position: relative;
-    }
-
-    .capa::before {
-      content: "❧";
-      position: absolute;
-      top: 5px;
-      left: 8px;
-      color: #d5b778;
-      font-size: 25px;
-    }
-
-    .capa::after {
-      content: "❧";
-      position: absolute;
-      bottom: 5px;
-      right: 8px;
-      color: #d5b778;
-      font-size: 25px;
-      transform: rotate(180deg);
-    }
-
-    .capa h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 26px;
-      font-weight: 500;
-      color: #f0dfbb;
-      text-shadow: 0 2px 8px #000;
-      background: rgba(19, 25, 19, 0.65);
-      padding: 12px;
-      width: 100%;
-      border-top: 1px solid var(--ouro);
-      border-bottom: 1px solid var(--ouro);
-    }
-
-    .livro p {
-      text-align: center;
-      padding: 12px 5px 4px;
-      color: var(--papel);
-      font-size: 18px;
-      font-style: italic;
-    }
-
-    /* Citações */
-
-    .citacao {
-      max-width: 900px;
-      margin: 100px auto;
-      padding: 35px;
-      text-align: center;
-      border-top: 1px solid var(--ouro);
-      border-bottom: 1px solid var(--ouro);
-      position: relative;
-    }
-
-    .citacao::before,
-    .citacao::after {
-      content: "❦";
-      color: var(--ouro);
-      font-size: 30px;
-      position: absolute;
-    }
-
-    .citacao::before {
-      top: -22px;
-      left: 20px;
-    }
-
-    .citacao::after {
-      bottom: -22px;
-      right: 20px;
-    }
-
-    .citacao p {
-      font-family: 'Playfair Display', serif;
-      font-size: 28px;
-      font-style: italic;
-      color: var(--papel);
-    }
-
-    .citacao span {
-      display: block;
-      margin-top: 15px;
-      color: var(--ouro);
-      font-size: 17px;
-    }
-
-    /* Acerca */
-
-    .sobre {
-      max-width: 850px;
-      margin: 90px auto;
-      padding: 35px;
-      text-align: center;
-      border: 4px double #80633f;
-      outline: 1px solid var(--ouro);
-      outline-offset: 5px;
-      background: rgba(10, 20, 14, 0.35);
-    }
-
-    .sobre p {
-      margin-top: 20px;
-      color: var(--texto);
-      font-size: 21px;
-    }
-
-    .sobre .flor {
-      color: var(--ouro);
-      font-size: 30px;
-      margin-top: 20px;
-    }
-
-    /* Rodapé */
-
-    footer {
-      margin-top: 100px;
-      padding: 35px 20px;
-      text-align: center;
-      background: #101a14;
-      border-top: 1px solid #80633f;
-      color: var(--texto);
-    }
-
-    footer .marca {
-      font-family: 'Playfair Display', serif;
-      font-size: 26px;
-      color: var(--ouro);
-    }
-
-    footer p {
-      margin-top: 8px;
-      font-style: italic;
-    }
-
-    /* Janela de leitura */
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      background: rgba(0, 0, 0, 0.85);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal.aberto {
-      display: flex;
-    }
-
-    .modal-conteudo {
-      position: relative;
-      width: 100%;
-      max-width: 750px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 45px 35px;
-      background:
-        linear-gradient(rgba(35, 45, 32, 0.95), rgba(20, 30, 22, 0.98)),
-        url('https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=1000&q=80')
-        center / cover;
-      border: 6px double var(--ouro);
-      outline: 1px solid #d8bd83;
-      outline-offset: 5px;
-      box-shadow: 0 0 30px #000;
-      text-align: center;
-    }
-
-    .modal-conteudo h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 34px;
-      color: var(--ouro);
-      margin-bottom: 25px;
-    }
-
-    .poema {
-      white-space: pre-line;
-      font-size: 23px;
-      line-height: 2;
-      color: var(--papel);
-      font-style: italic;
-    }
-
-    .fechar {
-      margin-top: 35px;
-      padding: 10px 25px;
-      background: transparent;
-      color: var(--ouro);
-      border: 1px solid var(--ouro);
-      cursor: pointer;
-      transition: background 0.3s, color 0.3s;
-    }
-
-    .fechar:hover {
-      background: var(--ouro);
-      color: var(--verde);
-    }
-
-    /* Adaptação a telas pequenas */
-
-    @media (max-width: 800px) {
-      header {
-        flex-direction: column;
-        padding: 20px;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 15px;
-      }
-
-      .banner {
-        min-height: 350px;
-      }
-
-      .livros {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 25px;
-        padding-left: 15px;
-        padding-right: 15px;
-      }
-
-      .capa {
-        height: 250px;
-      }
-
-      .capa h3 {
-        font-size: 22px;
-      }
-    }
-
-    @media (max-width: 500px) {
-      body {
-        font-size: 17px;
-      }
-
-      .banner {
-        width: 88%;
-        min-height: 300px;
-      }
-
-      .banner h1 {
-        font-size: 39px;
-      }
-
-      .banner p {
-        font-size: 19px;
-      }
-
-      .introducao h2,
-      .sobre h2 {
-        font-size: 28px;
-      }
-
-      .livros {
-        grid-template-columns: 1fr;
-        max-width: 320px;
-        margin: auto;
-      }
-
-      .capa {
-        height: 300px;
-      }
-
-      .citacao p {
-        font-size: 23px;
-      }
-
-      .sobre {
-        margin: 60px 20px;
-        padding: 25px 20px;
-      }
-
-      .modal-conteudo {
-        padding: 35px 20px;
-      }
-
-      .modal-conteudo h2 {
-        font-size: 28px;
-      }
-
-      .poema {
-        font-size: 20px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Estante Soidade — Um asilo entre as palavras</title>
+
+<meta name="description" content="Um antigo recanto de poesia, saudade, silêncio e memórias.">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --verde: #17251c;
+  --verde2: #263b2c;
+  --madeira: #382519;
+  --madeira2: #65452c;
+  --ouro: #b69a67;
+  --ouro2: #d7bd8a;
+  --creme: #e9dcc2;
+  --papel: #d4c09a;
+  --sombra: #0c120e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at top, #354b38, #17251c 60%, #0d1510);
+  color: var(--creme);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* CABEÇALHO */
+
+header {
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: #101a13;
+  border-bottom: 2px solid var(--ouro);
+  box-shadow: 0 5px 20px #0005;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: var(--ouro2);
+  letter-spacing: 2px;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-size: 18px;
+  color: var(--creme);
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--ouro2);
+}
+
+/* MOLDURA ORNAMENTADA */
+
+.moldura {
+  position: relative;
+  border: 3px double var(--ouro);
+  outline: 1px solid #725738;
+  outline-offset: 5px;
+  box-shadow:
+    inset 0 0 30px #0005,
+    0 12px 30px #0006;
+}
+
+.moldura::before,
+.moldura::after {
+  content: "❧";
+  position: absolute;
+  z-index: 2;
+  color: var(--ouro2);
+  font-size: 42px;
+  line-height: 1;
+  text-shadow: 0 2px 5px #000;
+  pointer-events: none;
+}
+
+.moldura::before {
+  top: 7px;
+  left: 10px;
+}
+
+.moldura::after {
+  bottom: 7px;
+  right: 10px;
+  transform: rotate(180deg);
+}
+
+.ornamento {
+  text-align: center;
+  color: var(--ouro2);
+  font-size: 27px;
+  letter-spacing: 8px;
+  margin: 15px 0;
+}
+
+/* BANNER */
+
+.banner {
+  position: relative;
+  width: 88%;
+  max-width: 1350px;
+  min-height: 470px;
+  margin: 40px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background:
+    linear-gradient(#111a1844, #111a18a8),
+    url('1798298332396.jpg') center 55% / cover;
+
+  border: 8px double var(--ouro);
+  outline: 2px solid var(--ouro2);
+  outline-offset: 7px;
+
+  box-shadow: 0 15px 35px #0008;
+}
+
+.banner::before,
+.banner::after {
+  content: "❦ ❧ ❦";
+  position: absolute;
+  color: var(--ouro2);
+  font-size: 30px;
+  letter-spacing: 8px;
+  text-shadow: 0 2px 5px #000;
+}
+
+.banner::before {
+  top: 10px;
+  left: 15px;
+}
+
+.banner::after {
+  bottom: 10px;
+  right: 15px;
+}
+
+.banner-conteudo {
+  padding: 35px;
+  max-width: 850px;
+  text-shadow: 0 3px 10px #000;
+}
+
+.banner h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 7vw, 80px);
+  font-weight: 400;
+  color: #f1dfb9;
+  letter-spacing: 3px;
+}
+
+.banner p {
+  font-size: 25px;
+  font-style: italic;
+  color: #f0e4cf;
+  margin-top: 15px;
+}
+
+/* INTRODUÇÃO */
+
+.introducao {
+  max-width: 900px;
+  margin: 100px auto;
+  padding: 30px;
+  text-align: center;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--ouro2);
+  font-weight: 400;
+}
+
+.introducao h2 {
+  font-size: 37px;
+}
+
+.introducao p {
+  margin-top: 25px;
+  font-size: 24px;
+  font-style: italic;
+  color: var(--papel);
+}
+
+/* ESTANTE */
+
+.estante {
+  width: 90%;
+  max-width: 1250px;
+  margin: 100px auto;
+}
+
+.titulo-secao {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.subtitulo-secao {
+  text-align: center;
+  color: var(--papel);
+  font-style: italic;
+  margin-bottom: 50px;
+}
+
+/* PRATELEIRA DE MADEIRA */
+
+.livros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 30px;
+  padding: 35px 30px 45px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent 91%,
+      #24170e 91%,
+      #68472c 95%,
+      #2c1b11 100%
+    );
+}
+
+.livro {
+  position: relative;
+  cursor: pointer;
+  background: var(--madeira);
+  padding: 12px;
+
+  border: 4px double var(--ouro);
+  outline: 1px solid #795a38;
+  outline-offset: 4px;
+
+  box-shadow: 5px 10px 18px #0008;
+  transition: transform .4s, box-shadow .4s;
+}
+
+.livro:hover,
+.livro:focus {
+  transform: translateY(-10px);
+  box-shadow: 5px 20px 30px #0009;
+}
+
+.capa {
+  height: 330px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  border: 2px solid var(--ouro2);
+}
+
+.capa::before,
+.capa::after {
+  content: "❦";
+  position: absolute;
+  color: var(--ouro2);
+  font-size: 30px;
+  text-shadow: 0 2px 6px #000;
+}
+
+.capa::before {
+  top: 8px;
+  left: 10px;
+}
+
+.capa::after {
+  bottom: 8px;
+  right: 10px;
+  transform: rotate(180deg);
+}
+
+.capa h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #f5e5c5;
+  text-shadow: 0 3px 8px #000;
+  background: #142019c9;
+  padding: 15px;
+  width: 100%;
+  border-top: 1px solid var(--ouro2);
+  border-bottom: 1px solid var(--ouro2);
+}
+
+.livro p {
+  text-align: center;
+  padding: 15px 5px 5px;
+  color: var(--papel);
+  font-size: 19px;
+  font-style: italic;
+}
+
+/* CITAÇÃO */
+
+.citacao {
+  max-width: 950px;
+  margin: 110px auto;
+  padding: 55px 30px;
+  text-align: center;
+  position: relative;
+
+  border: 4px double var(--ouro);
+  outline: 1px solid #80613e;
+  outline-offset: 6px;
+
+  background: #101b14a8;
+}
+
+.citacao::before,
+.citacao::after {
+  content: "❦ ❧ ❦";
+  position: absolute;
+  color: var(--ouro2);
+  font-size: 26px;
+  letter-spacing: 8px;
+}
+
+.citacao::before {
+  top: 5px;
+  left: 10px;
+}
+
+.citacao::after {
+  bottom: 5px;
+  right: 10px;
+}
+
+.citacao p {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-style: italic;
+  color: var(--papel);
+}
+
+.citacao span {
+  display: block;
+  margin-top: 25px;
+  color: var(--ouro2);
+}
+
+/* ACERCA */
+
+.sobre {
+  max-width: 900px;
+  margin: 100px auto;
+  padding: 50px 35px;
+  text-align: center;
+
+  border: 5px double var(--ouro);
+  outline: 1px solid var(--ouro2);
+  outline-offset: 6px;
+
+  background: #101b14aa;
+}
+
+.sobre h2 {
+  font-size: 36px;
+}
+
+.sobre p {
+  margin-top: 25px;
+  font-size: 23px;
+  color: var(--papel);
+}
+
+.sobre .flor {
+  color: var(--ouro2);
+  font-size: 35px;
+  margin-top: 25px;
+}
+
+/* RODAPÉ */
+
+footer {
+  margin-top: 120px;
+  padding: 50px 20px;
+  text-align: center;
+  background: #101a13;
+  border-top: 4px double var(--ouro);
+  color: var(--papel);
+}
+
+footer .marca {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--ouro2);
+}
+
+footer p {
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* JANELA DOS ESCRITOS */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #050805eF;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal.aberto {
+  display: flex;
+}
+
+.modal-conteudo {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 50px 35px;
+
+  background:
+    radial-gradient(ellipse at top, #354b38, #17251c 80%);
+
+  border: 8px double var(--ouro);
+  outline: 2px solid var(--ouro2);
+  outline-offset: 5px;
+
+  box-shadow: 0 0 35px #000;
+  text-align: center;
+}
+
+.modal-conteudo h2 {
+  font-size: 38px;
+  margin-bottom: 30px;
+}
+
+.poema {
+  white-space: pre-line;
+  font-size: 25px;
+  line-height: 2;
+  color: var(--papel);
+  font-style: italic;
+}
+
+.fechar {
+  margin-top: 35px;
+  padding: 12px 30px;
+  background: transparent;
+  color: var(--ouro2);
+  border: 2px double var(--ouro);
+  cursor: pointer;
+  font-size: 20px;
+  transition: .3s;
+}
+
+.fechar:hover {
+  background: var(--ouro);
+  color: var(--verde);
+}
+
+/* CELULAR */
+
+@media (max-width: 800px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  .banner {
+    min-height: 350px;
+  }
+
+  .livros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding: 25px 15px 35px;
+  }
+
+  .capa {
+    height: 270px;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    font-size: 18px;
+  }
+
+  .banner {
+    width: 87%;
+    min-height: 310px;
+  }
+
+  .banner h1 {
+    font-size: 40px;
+  }
+
+  .banner p {
+    font-size: 20px;
+  }
+
+  .introducao h2,
+  .sobre h2 {
+    font-size: 29px;
+  }
+
+  .introducao p,
+  .sobre p {
+    font-size: 21px;
+  }
+
+  .livros {
+    grid-template-columns: 1fr;
+    max-width: 350px;
+    margin: auto;
+  }
+
+  .capa {
+    height: 320px;
+  }
+
+  .citacao p {
+    font-size: 23px;
+  }
+
+  .modal-conteudo {
+    padding: 40px 20px;
+  }
+
+  .modal-conteudo h2 {
+    font-size: 29px;
+  }
+
+  .poema {
+    font-size: 21px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a class="logo" href="#inicio">❦ Estante Soidade ❦</a>
+<header>
+  <a class="logo" href="#inicio">❦ Estante Soidade ❦</a>
 
-    <nav aria-label="Navegação">
-      <a href="#inicio">Pórtico</a>
-      <a href="#estante">Obras</a>
-      <a href="#pensamento">Lírica</a>
-      <a href="#sobre">Acerca</a>
-    </nav>
-  </header>
+  <nav aria-label="Navegação">
+    <a href="#inicio">Pórtico</a>
+    <a href="#estante">Obras</a>
+    <a href="#pensamento">Lírica</a>
+    <a href="#sobre">Acerca</a>
+  </nav>
+</header>
 
-  <main>
+<main>
 
-    <section class="banner" id="inicio">
-      <div class="banner-content">
-        <div class="ornamento">❦ ✧ ❦</div>
-
-        <h1>Estante Soidade</h1>
-
-        <p>
-          Um asilo entre as palavras,<br>
-          onde repousam as almas que em demasia sentem.
-        </p>
-
-        <div class="ornamento">❧ ❧ ❧</div>
-      </div>
-    </section>
-
-    <section class="introducao">
-      <div class="ornamento">✧ ❦ ✧</div>
-
-      <h2>Às almas errantes, um abrigo</h2>
-
-      <p>
-        Quiçá não sejamos senão folhas levadas pelo vento,
-        buscando pouso em algum recanto deste vasto mundo.
-        Aqui jazem palavras outrora sentidas,
-        suspiros que o tempo não soube levar
-        e lembranças que ainda fulguram no peito.
-      </p>
-
-      <div class="ornamento">❧</div>
-    </section>
-
-    <section class="estante" id="estante">
-      <h2 class="titulo-secao">Obras que jazem na Estante</h2>
-
-      <p class="subtitulo-secao">
-        Breves escritos, profundos sentires.
-      </p>
-
-      <div class="livros">
-
-        <article class="livro" data-livro="floresta" tabindex="0" role="button" aria-label="Abrir Poemas da Floresta">
-          <div class="capa" style="background-image: linear-gradient(#17251a33,#17251a77), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=85');">
-            <h3>Poemas da Floresta</h3>
-          </div>
-          <p>Onde a natureza murmura segredos.</p>
-        </article>
-
-        <article class="livro" data-livro="silencio" tabindex="0" role="button" aria-label="Abrir Cartas ao Silêncio">
-          <div class="capa" style="background-image: linear-gradient(#17251a33,#17251a77), url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=85');">
-            <h3>Cartas ao Silêncio</h3>
-          </div>
-          <p>Palavras enviadas ao que não responde.</p>
-        </article>
-
-        <article class="livro" data-livro="memorias" tabindex="0" role="button" aria-label="Abrir Memórias Perdidas">
-          <div class="capa" style="background-image: linear-gradient(#17251a33,#17251a77), url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=700&q=85');">
-            <h3>Memórias Perdidas</h3>
-          </div>
-          <p>O que se foi, mas em nós permanece.</p>
-        </article>
-
-        <article class="livro" data-livro="sonhos" tabindex="0" role="button" aria-label="Abrir Sonhos Inacabados">
-          <div class="capa" style="background-image: linear-gradient(#17251a33,#17251a77), url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85');">
-            <h3>Sonhos Inacabados</h3>
-          </div>
-          <p>Desejos que dormitam sob as estrelas.</p>
-        </article>
-
-        <article class="livro" data-livro="jardim" tabindex="0" role="button" aria-label="Abrir O Jardim do Tempo">
-          <div class="capa" style="background-image: linear-gradient(#17251a33,#17251a77), url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=700&q=85');">
-            <h3>O Jardim do Tempo</h3>
-          </div>
-          <p>Flores que desabrocham na lembrança.</p>
-        </article>
-
-        <article class="livro" data-livro="estrelas" tabindex="0" role="button" aria-label="Abrir Entre Estrelas">
-          <div class="capa" style="background-image: linear-gradient(#17251a33,#17251a77), url('https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=700&q=85');">
-            <h3>Entre Estrelas</h3>
-          </div>
-          <p>Um suspiro perdido na vastidão celeste.</p>
-        </article>
-
-      </div>
-    </section>
-
-    <section class="citacao" id="pensamento">
-      <p>
-        “Há dores que não clamam,<br>
-        saudades que não dormem<br>
-        e almas que florescem<br>
-        mesmo no mais árido desterro.”
-      </p>
-
-      <span>— Fragmento de um coração errante</span>
-    </section>
-
-    <section class="sobre" id="sobre">
-      <div class="ornamento">❦ ✧ ❦</div>
-
-      <h2>Acerca deste recanto</h2>
-
-      <p>
-        A Estante Soidade nasceu do anelo de guardar aquilo
-        que tantas vezes se perde no correr dos dias:
-        os sentimentos, as palavras não ditas,
-        os sonhos esquecidos e a beleza silenciosa
-        das pequenas cousas.
-      </p>
-
-      <p>
-        Não é senão um humilde refúgio para quem busca,
-        entre versos e lembranças,
-        um pouco de si mesmo.
-      </p>
-
-      <div class="flor">❧ ❦ ❧</div>
-    </section>
-
-  </main>
-
-  <footer>
+<section class="banner moldura" id="inicio">
+  <div class="banner-conteudo">
     <div class="ornamento">❦ ✧ ❦</div>
 
-    <div class="marca">Estante Soidade</div>
+    <h1>Estante Soidade</h1>
 
     <p>
-      Feito de palavras, saudades e silêncios.
+      Um asilo entre as palavras,<br>
+      onde repousam as almas que em demasia sentem.
     </p>
 
-    <p>
-      Que o tempo seja brando convosco.
-    </p>
+    <div class="ornamento">❧ ❦ ❧</div>
+  </div>
+</section>
 
-    <p>© 2026 — Todos os escritos guardados neste recanto.</p>
-  </footer>
+<section class="introducao">
+  <div class="ornamento">✧ ❦ ✧</div>
 
-  <!-- Janela dos escritos -->
+  <h2>Às almas errantes, um abrigo</h2>
 
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
-    <div class="modal-conteudo">
-      <div class="ornamento">❦ ✧ ❦</div>
+  <p>
+    Quiçá não sejamos senão folhas levadas pelo vento,
+    buscando pouso em algum recanto deste vasto mundo.
+    Aqui jazem palavras outrora sentidas,
+    suspiros que o tempo não soube levar
+    e lembranças que ainda fulguram no peito.
+  </p>
 
-      <h2 id="titulo-modal">Título da obra</h2>
+  <div class="ornamento">❧</div>
+</section>
 
-      <div class="poema" id="texto-modal"></div>
+<section class="estante" id="estante">
 
-      <button class="fechar" id="botao-fechar">
-        Tornar ao silêncio
-      </button>
+  <h2 class="titulo-secao">Obras que jazem na Estante</h2>
 
-      <div class="ornamento">❧ ❧ ❧</div>
-    </div>
+  <p class="subtitulo-secao">
+    Breves escritos, profundos sentires.
+  </p>
+
+  <div class="livros">
+
+    <article class="livro" data-livro="floresta" tabindex="0" role="button">
+      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=85')">
+        <h3>Poemas da Floresta</h3>
+      </div>
+      <p>Onde a natureza murmura segredos.</p>
+    </article>
+
+    <article class="livro" data-livro="silencio" tabindex="0" role="button">
+      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=85')">
+        <h3>Cartas ao Silêncio</h3>
+      </div>
+      <p>Palavras enviadas ao que não responde.</p>
+    </article>
+
+    <article class="livro" data-livro="memorias" tabindex="0" role="button">
+      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=700&q=85')">
+        <h3>Memórias Perdidas</h3>
+      </div>
+      <p>O que se foi, mas em nós permanece.</p>
+    </article>
+
+    <article class="livro" data-livro="sonhos" tabindex="0" role="button">
+      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=700&q=85')">
+        <h3>Sonhos Inacabados</h3>
+      </div>
+      <p>Desejos que dormitam sob as estrelas.</p>
+    </article>
+
+    <article class="livro" data-livro="jardim" tabindex="0" role="button">
+      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=700&q=85')">
+        <h3>O Jardim do Tempo</h3>
+      </div>
+      <p>Flores que desabrocham na lembrança.</p>
+    </article>
+
+    <article class="livro" data-livro="estrelas" tabindex="0" role="button">
+      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=700&q=85')">
+        <h3>Entre Estrelas</h3>
+      </div>
+      <p>Um suspiro perdido na vastidão celeste.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="citacao moldura" id="pensamento">
+  <p>
+    “Há dores que não clamam,<br>
+    saudades que não dormem<br>
+    e almas que florescem<br>
+    mesmo no mais árido desterro.”
+  </p>
+
+  <span>— Fragmento de um coração errante</span>
+</section>
+
+<section class="sobre moldura" id="sobre">
+
+  <div class="ornamento">❦ ✧ ❦</div>
+
+  <h2>Acerca deste recanto</h2>
+
+  <p>
+    A Estante Soidade nasceu do anelo de guardar aquilo
+    que tantas vezes se perde no correr dos dias:
+    os sentimentos, as palavras não ditas,
+    os sonhos esquecidos e a beleza silenciosa
+    das pequenas cousas.
+  </p>
+
+  <p>
+    Não é senão um humilde refúgio para quem busca,
+    entre versos e lembranças,
+    um pouco de si mesmo.
+  </p>
+
+  <div class="flor">❧ ❦ ❧</div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="ornamento">❦ ✧ ❦</div>
+
+  <div class="marca">Estante Soidade</div>
+
+  <p>Feito de palavras, saudades e silêncios.</p>
+
+  <p>Que o tempo seja brando convosco.</p>
+
+  <p>© 2026 — Todos os escritos guardados neste recanto.</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
+
+  <div class="modal-conteudo moldura">
+
+    <div class="ornamento">❦ ✧ ❦</div>
+
+    <h2 id="titulo-modal">Título da obra</h2>
+
+    <div class="poema" id="texto-modal"></div>
+
+    <button class="fechar" id="botao-fechar">
+      Tornar ao silêncio
+    </button>
+
+    <div class="ornamento">❧ ❧ ❧</div>
+
   </div>
 
-  <script>
-    const obras = {
-      floresta: {
-        titulo: "Poemas da Floresta",
-        texto: `No seio da mata, onde o vento repousa,
+</div>
+
+<script>
+const obras = {
+
+floresta: {
+titulo: "Poemas da Floresta",
+texto: `No seio da mata, onde o vento repousa,
 jaz um segredo que a noite não ousa contar.
 As folhas murmuram lembranças antigas,
 e a lua se inclina para as escutar.
@@ -715,11 +771,11 @@ e a lua se inclina para as escutar.
 acolhe esta alma cansada de andar.
 Que entre teus ramos, teus ermos e flores,
 eu possa enfim repousar.`
-      },
+},
 
-      silencio: {
-        titulo: "Cartas ao Silêncio",
-        texto: `Escrevo-te, silêncio, por não saber a quem mais.
+silencio: {
+titulo: "Cartas ao Silêncio",
+texto: `Escrevo-te, silêncio, por não saber a quem mais.
 As palavras que guardo pesam-me no peito,
 e aquelas que digo perdem-se alhures.
 
@@ -733,11 +789,11 @@ nem lume que vença a escuridão.
 
 Peço tão somente
 que permaneças.`
-      },
+},
 
-      memorias: {
-        titulo: "Memórias Perdidas",
-        texto: `Há um tempo que já não me pertence,
+memorias: {
+titulo: "Memórias Perdidas",
+texto: `Há um tempo que já não me pertence,
 uma casa que o vento levou,
 um riso que mora distante
 e um abraço que nunca mais voltou.
@@ -750,11 +806,11 @@ como se jamais houvesse partido.
 Ó lembrança, doce tormento,
 por que te escondes
 e tornas a mim?`
-      },
+},
 
-      sonhos: {
-        titulo: "Sonhos Inacabados",
-        texto: `Guardei meus sonhos num velho baú,
+sonhos: {
+titulo: "Sonhos Inacabados",
+texto: `Guardei meus sonhos num velho baú,
 entre cartas, suspiros e flores.
 Havia neles um mundo por vir,
 uma promessa de outros amores.
@@ -767,11 +823,11 @@ há sonhos que anseiam viver.
 Quiçá um dia, quando a noite findar,
 eu torne a abrir aquele baú,
 e veja os sonhos, enfim, despertar.`
-      },
+},
 
-      jardim: {
-        titulo: "O Jardim do Tempo",
-        texto: `Plantei no jardim uma rosa,
+jardim: {
+titulo: "O Jardim do Tempo",
+texto: `Plantei no jardim uma rosa,
 e dei-lhe por nome lembrança.
 Cresceu entre tardes silenciosas,
 regada de dor e esperança.
@@ -785,11 +841,11 @@ Há flores que nunca fenecem,
 nem quando o mundo se desfaz.
 São aquelas que em nós florescem
 e não tornam jamais para trás.`
-      },
+},
 
-      estrelas: {
-        titulo: "Entre Estrelas",
-        texto: `Se eu pudesse falar às estrelas,
+estrelas: {
+titulo: "Entre Estrelas",
+texto: `Se eu pudesse falar às estrelas,
 dir-lhes-ia o que não digo ao mundo.
 Que há um vazio entre minhas janelas,
 e um anelo profundo, profundo.
@@ -803,46 +859,53 @@ Pois mesmo perdido na vastidão,
 mesmo sem rumo ou morada,
 há lume no fundo do coração
 de uma alma que espera ser achada.`
-      }
-    };
+}
 
-    const modal = document.getElementById("modal");
-    const tituloModal = document.getElementById("titulo-modal");
-    const textoModal = document.getElementById("texto-modal");
-    const botaoFechar = document.getElementById("botao-fechar");
+};
 
-    let ultimoLivro = null;
+const modal = document.getElementById("modal");
+const titulo = document.getElementById("titulo-modal");
+const texto = document.getElementById("texto-modal");
+const fechar = document.getElementById("botao-fechar");
 
-    function abrirObra(chave, elemento) {
-      const obra = obras[chave];
+function abrirLivro(id) {
+  const obra = obras[id];
+  if (!obra) return;
 
-      if (!obra) return;
+  titulo.textContent = obra.titulo;
+  texto.textContent = obra.texto;
+  modal.classList.add("aberto");
+  document.body.style.overflow = "hidden";
+}
 
-      ultimoLivro = elemento;
-      tituloModal.textContent = obra.titulo;
-      textoModal.textContent = obra.texto;
-      modal.classList.add("aberto");
-      document.body.style.overflow = "hidden";
-      botaoFechar.focus();
+function fecharLivro() {
+  modal.classList.remove("aberto");
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll(".livro").forEach(livro => {
+  livro.addEventListener("click", () => {
+    abrirLivro(livro.dataset.livro);
+  });
+
+  livro.addEventListener("keydown", evento => {
+    if (evento.key === "Enter" || evento.key === " ") {
+      evento.preventDefault();
+      abrirLivro(livro.dataset.livro);
     }
+  });
+});
 
-    function fecharObra() {
-      modal.classList.remove("aberto");
-      document.body.style.overflow = "";
+fechar.addEventListener("click", fecharLivro);
 
-      if (ultimoLivro) {
-        ultimoLivro.focus();
-      }
-    }
+modal.addEventListener("click", evento => {
+  if (evento.target === modal) fecharLivro();
+});
 
-    document.querySelectorAll(".livro").forEach(livro => {
-      livro.addEventListener("click", () => {
-        abrirObra(livro.dataset.livro, livro);
-      });
+document.addEventListener("keydown", evento => {
+  if (evento.key === "Escape") fecharLivro();
+});
+</script>
 
-      livro.addEventListener("keydown", evento => {
-        if (evento.key === "Enter" || evento.key === " ") {
-          evento.preventDefault();
-          abrirObra(livro.dataset.livro, livro);
-        }
-      })
+</body>
+</html>

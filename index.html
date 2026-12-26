@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -504,6 +503,110 @@ footer p {
   color: var(--verde);
 }
 
+/* PLAYER MUSICAL */
+
+.player-musical {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 310px;
+  max-width: calc(100vw - 30px);
+  padding: 12px 15px;
+
+  background:
+    linear-gradient(145deg, #263b2c, #101a13);
+
+  border: 3px double var(--ouro);
+  outline: 1px solid #725738;
+  outline-offset: 3px;
+
+  box-shadow:
+    0 8px 25px #000a,
+    inset 0 0 20px #0005;
+}
+
+.player-musical::before {
+  content: "❧";
+  position: absolute;
+  top: -17px;
+  left: 8px;
+  color: var(--ouro2);
+  font-size: 23px;
+  pointer-events: none;
+}
+
+.player-musical::after {
+  content: "❦";
+  position: absolute;
+  bottom: -16px;
+  right: 8px;
+  color: var(--ouro2);
+  font-size: 23px;
+  pointer-events: none;
+}
+
+#controle-musica {
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(145deg, #b69a67, #80613e);
+  color: #17251c;
+
+  border: 2px double #e5ce9e;
+  border-radius: 50%;
+
+  font-size: 23px;
+  cursor: pointer;
+
+  box-shadow: 0 3px 8px #0007;
+  transition: .3s;
+}
+
+#controle-musica:hover {
+  background: #d7bd8a;
+  transform: scale(1.07);
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.player-titulo {
+  font-family: 'Playfair Display', serif;
+  color: var(--ouro2);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.player-status {
+  color: var(--papel);
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+#volume-musica {
+  width: 60px;
+  flex-shrink: 0;
+  accent-color: var(--ouro2);
+  cursor: pointer;
+}
+
 /* CELULAR */
 
 @media (max-width: 800px) {
@@ -583,11 +686,63 @@ footer p {
   .poema {
     font-size: 21px;
   }
+
+  .player-musical {
+    right: 12px;
+    bottom: 12px;
+    width: 290px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  #controle-musica {
+    width: 39px;
+    height: 39px;
+  }
+
+  .player-titulo {
+    font-size: 14px;
+  }
+
+  #volume-musica {
+    width: 48px;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<!-- MÚSICA DO RECANTO -->
+
+<audio id="musica-estante" loop preload="none">
+  <source src="Estante%20Soidade%20%E2%80%94%20A%20Alma%20entre%20as%20P%C3%A1ginas.mp3" type="audio/mpeg">
+</audio>
+
+<div class="player-musical moldura" aria-label="Reprodutor musical">
+  <button
+    id="controle-musica"
+    aria-label="Reproduzir música"
+    title="Reproduzir música"
+    type="button">
+    ♫
+  </button>
+
+  <div class="player-info">
+    <span class="player-titulo">A Alma entre as Páginas</span>
+    <span class="player-status" id="estado-musica">Silêncio e poesia</span>
+  </div>
+
+  <input
+    type="range"
+    id="volume-musica"
+    min="0"
+    max="1"
+    step="0.05"
+    value="0.35"
+    aria-label="Volume da música"
+    title="Volume">
+</div>
 
 <header>
   <a class="logo" href="#inicio">❦ Estante Soidade ❦</a>
@@ -898,14 +1053,4 @@ document.querySelectorAll(".livro").forEach(livro => {
 
 fechar.addEventListener("click", fecharLivro);
 
-modal.addEventListener("click", evento => {
-  if (evento.target === modal) fecharLivro();
-});
-
-document.addEventListener("keydown", evento => {
-  if (evento.key === "Escape") fecharLivro();
-});
-</script>
-
-</body>
-</html>
+modal.addEventListener("click", e

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -692,6 +691,76 @@ footer p {
     width: 48px;
   }
 }
+
+/* REFINAMENTO ORNAMENTAL — molduras e reprodutor no topo */
+.moldura {
+  border: 3px double var(--ouro2) !important;
+  outline: 1px solid #80613e;
+  outline-offset: 5px;
+  box-shadow: inset 0 0 0 1px #b69a6744, inset 0 0 30px #0005, 0 12px 30px #0006;
+}
+.moldura::before,
+.moldura::after {
+  color: var(--ouro2);
+  text-shadow: 0 1px 5px #000, 0 0 8px #b69a6755;
+}
+.banner.moldura,
+.citacao.moldura,
+.modal-conteudo.moldura,
+.sobre.moldura {
+  border-width: 5px !important;
+  border-style: double !important;
+  border-color: var(--ouro2) !important;
+  outline-offset: 7px;
+}
+.livro {
+  border: 2px double var(--ouro) !important;
+  outline: 1px solid #80613e;
+  outline-offset: 3px;
+  box-shadow: 0 8px 22px #0006, inset 0 0 18px #0003;
+}
+.capa {
+  border-bottom: 3px double var(--ouro2) !important;
+}
+.citacao {
+  border: 5px double var(--ouro2) !important;
+  outline: 1px solid #80613e;
+  outline-offset: 7px;
+}
+.citacao p {
+  max-width: 850px;
+  margin: 12px auto;
+  line-height: 1.5;
+}
+.player-musical {
+  position: relative !important;
+  inset: auto !important;
+  z-index: 5;
+  width: min(440px, calc(100% - 36px));
+  max-width: calc(100vw - 36px);
+  margin: 20px auto 26px;
+  padding: 11px 17px;
+  border: 3px double var(--ouro2) !important;
+  outline: 1px solid #80613e;
+  outline-offset: 3px;
+  box-shadow: 0 5px 18px #0007, inset 0 0 20px #0005;
+}
+.player-musical::before { top: -13px; left: 10px; }
+.player-musical::after { bottom: -13px; right: 10px; }
+@media (max-width: 520px) {
+  .player-musical {
+    position: relative !important;
+    inset: auto !important;
+    width: calc(100% - 44px);
+    max-width: 420px;
+    margin: 18px auto 24px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .citacao { padding: 48px 22px; }
+  .citacao p { font-size: 23px; }
+}
+
 </style>
 </head>
 
@@ -826,13 +895,10 @@ footer p {
 
 <section class="citacao moldura" id="pensamento">
   <p>
-    “Há dores que não clamam,<br>
-    saudades que não dormem<br>
-    e almas que florescem<br>
-    mesmo no mais árido desterro.”
+    “Às vezes, tão somente sinto falta d'alguém que contemple o mundo tal qual eu o contemplo. Acho-me cercado de comediantes, todavia, sou um poeta.”
   </p>
 
-  <span>— Fragmento de um coração errante</span>
+  <span>— Beno Arraes</span>
 </section>
 
 <section class="sobre moldura" id="sobre">
@@ -956,263 +1022,4 @@ uma promessa de outros amores.
 
 Mas o tempo, senhor sem piedade,
 fechou-lhes as portas do amanhecer.
-E ainda hoje, em minha soidade,
-há sonhos que anseiam viver.
-
-Quiçá um dia, quando a noite findar,
-eu torne a abrir aquele baú,
-e veja os sonhos, enfim, despertar.`
-  },
-
-  jardim: {
-    titulo: "O Jardim do Tempo",
-    texto: `Plantei no jardim uma rosa,
-e dei-lhe por nome lembrança.
-Cresceu entre tardes silenciosas,
-regada de dor e esperança.
-
-O tempo passou por seus ramos,
-levando as folhas e a cor.
-Mas mesmo entre os dias profanos,
-restou-lhe o perfume do amor.
-
-Há flores que nunca fenecem,
-nem quando o mundo se desfaz.
-São aquelas que em nós florescem
-e não tornam jamais para trás.`
-  },
-
-  estrelas: {
-    titulo: "Entre Estrelas",
-    texto: `Se eu pudesse falar às estrelas,
-dir-lhes-ia o que não digo ao mundo.
-Que há um vazio entre minhas janelas,
-e um anelo profundo, profundo.
-
-Talvez uma delas me ouvisse,
-talvez me guardasse o segredo.
-E quando a noite se abrisse,
-eu já não temesse o degredo.
-
-Pois mesmo perdido na vastidão,
-mesmo sem rumo ou morada,
-há lume no fundo do coração
-de uma alma que espera ser achada.`
-  }
-
-};
-
-/* =========================================
-   JANELA DOS POEMAS
-========================================= */
-
-const modal = document.getElementById("modal");
-const tituloModal = document.getElementById("titulo-modal");
-const textoModal = document.getElementById("texto-modal");
-const botaoFechar = document.getElementById("botao-fechar");
-
-function abrirLivro(id) {
-  const obra = obras[id];
-
-  if (!obra) return;
-
-  tituloModal.textContent = obra.titulo;
-  textoModal.textContent = obra.texto;
-
-  modal.classList.add("aberto");
-  document.body.style.overflow = "hidden";
-}
-
-function fecharLivro() {
-  modal.classList.remove("aberto");
-  document.body.style.overflow = "";
-}
-
-document.querySelectorAll(".livro").forEach(livro => {
-
-  livro.addEventListener("click", () => {
-    abrirLivro(livro.dataset.livro);
-  });
-
-  livro.addEventListener("keydown", evento => {
-    if (evento.key === "Enter" || evento.key === " ") {
-      evento.preventDefault();
-      abrirLivro(livro.dataset.livro);
-    }
-  });
-
-});
-
-botaoFechar.addEventListener("click", fecharLivro);
-
-modal.addEventListener("click", evento => {
-  if (evento.target === modal) {
-    fecharLivro();
-  }
-});
-
-document.addEventListener("keydown", evento => {
-  if (evento.key === "Escape") {
-    fecharLivro();
-  }
-});
-
-/* =========================================
-   SISTEMA MUSICAL — HOWLER.JS
-   Inspirado na arquitetura do Pony Town
-========================================= */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  const botao = document.getElementById("controle-musica");
-  const controleVolume = document.getElementById("volume-musica");
-  const estado = document.getElementById("estado-musica");
-
-  if (!botao || !controleVolume || !estado) {
-    console.error("Elementos do reprodutor não encontrados.");
-    return;
-  }
-
-  if (typeof Howl === "undefined") {
-    estado.textContent = "Biblioteca musical indisponível.";
-    console.error("Howler.js não foi carregado.");
-    return;
-  }
-
-  const arquivoMusical =
-    "./Estante%20Soidade%20%E2%80%94%20A%20Alma%20entre%20as%20P%C3%A1ginas.mp3";
-
-  let volumeDesejado = Number(controleVolume.value);
-  let carregando = false;
-
-  const musica = new Howl({
-
-    src: [arquivoMusical],
-
-    format: ["mp3"],
-
-    html5: true,
-
-    loop: true,
-
-    preload: false,
-
-    volume: volumeDesejado,
-
-    onload: function() {
-      carregando = false;
-      estado.textContent = "Melodia preparada.";
-    },
-
-    onloaderror: function(id, erro) {
-      carregando = false;
-      botao.disabled = false;
-      estado.textContent = "Não foi possível carregar a música.";
-      console.error("Erro ao carregar a música:", erro);
-    },
-
-    onplay: function() {
-      carregando = false;
-      botao.disabled = false;
-      botao.textContent = "Ⅱ";
-      botao.setAttribute("aria-label", "Pausar música");
-      botao.title = "Pausar música";
-      estado.textContent = "A melodia está a tocar...";
-    },
-
-    onpause: function() {
-      botao.textContent = "♫";
-      botao.setAttribute("aria-label", "Reproduzir música");
-      botao.title = "Reproduzir música";
-      estado.textContent = "Silêncio e poesia";
-    },
-
-    onstop: function() {
-      botao.textContent = "♫";
-      botao.setAttribute("aria-label", "Reproduzir música");
-      botao.title = "Reproduzir música";
-    },
-
-    onend: function() {
-      estado.textContent = "A melodia chegou ao fim.";
-    },
-
-    onplayerror: function(id, erro) {
-      carregando = false;
-      botao.disabled = false;
-      estado.textContent = "O navegador impediu a reprodução.";
-      console.error("Erro ao iniciar a música:", erro);
-
-      musica.once("unlock", function() {
-        musica.play();
-      });
-    }
-
-  });
-
-  /* INICIAR E PAUSAR */
-
-  botao.addEventListener("click", function() {
-
-    if (carregando) return;
-
-    if (musica.playing()) {
-      musica.pause();
-      return;
-    }
-
-    carregando = true;
-    botao.disabled = true;
-    estado.textContent = "A preparar a melodia...";
-
-    // Inicia em volume baixo e aumenta suavemente.
-    musica.volume(0);
-
-    const id = musica.play();
-
-    if (id === null || id === undefined) {
-      carregando = false;
-      botao.disabled = false;
-      estado.textContent = "Não foi possível iniciar a música.";
-      return;
-    }
-
-    musica.fade(0, volumeDesejado, 1200);
-
-  });
-
-  /* CONTROLE DE VOLUME */
-
-  controleVolume.addEventListener("input", function() {
-
-    volumeDesejado = Number(this.value);
-
-    if (musica.playing()) {
-      musica.volume(volumeDesejado);
-    }
-
-  });
-
-  /* INFORMAÇÃO INICIAL */
-
-  estado.textContent = "Silêncio e poesia";
-
-  /* LIBERAÇÃO DE ÁUDIO EM DISPOSITIVOS MÓVEIS */
-
-  document.addEventListener("visibilitychange", function() {
-
-    if (document.visibilityState === "visible") {
-      // Não inicia música automaticamente.
-      // A reprodução permanece sob comando do visitante.
-      if (!musica.playing() && !carregando) {
-        botao.textContent = "♫";
-      }
-    }
-
-  });
-
-});
-</script>
-
-</body>
-</html>
+E

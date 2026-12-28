@@ -469,6 +469,54 @@ footer p {
   margin-bottom: 30px;
 }
 
+#texto-modal .introducao-coletanea { text-align: left; margin: 0 0 55px; line-height: 1.9; font-style: normal; color: var(--creme); }
+#cabecalho-coletanea {
+  display: none;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+#cabecalho-coletanea img {
+  display: block;
+  width: min(100%, 520px);
+  max-height: 650px;
+  object-fit: cover;
+  margin: 25px auto;
+  border: 5px solid var(--ouro);
+  box-shadow: 0 12px 30px #0008;
+}
+#cabecalho-coletanea .autor {
+  color: var(--ouro2);
+  font-size: 23px;
+  margin-top: 8px;
+}
+#cabecalho-coletanea .descricao {
+  font-style: italic;
+  color: var(--papel);
+}
+.poema-item {
+  margin: 0 0 65px;
+  padding: 0 0 32px;
+  border-bottom: 1px solid #b69a6744;
+}
+.poema-item h3 {
+  text-align: center;
+  color: var(--ouro2);
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  font-weight: 500;
+  margin: 0 0 25px;
+  line-height: 1.35;
+}
+.poema-item p {
+  text-align: left;
+  white-space: pre-line;
+  line-height: 2;
+  margin: 0;
+}
+.poema-item:last-child {
+  margin-bottom: 85px;
+  border-bottom: none;
+}
 .poema {
   white-space: pre-line;
   font-size: 25px;
@@ -852,6 +900,13 @@ footer::before {
 
   <div class="livros">
 
+    <article class="livro" data-livro="entre-o-que-fui" tabindex="0" role="button">
+      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('capa-entre-o-que-fui.jpg')">
+        <h3>Entre o que Fui<br>e o que Ficou</h3>
+      </div>
+      <p>Poemas e escritos — Beno Arraes.</p>
+    </article>
+
     <article class="livro" data-livro="floresta" tabindex="0" role="button">
       <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=85')">
         <h3>Poemas da Floresta</h3>
@@ -894,12 +949,6 @@ footer::before {
       <p>Um suspiro perdido na vastidão celeste.</p>
     </article>
 
-    <article class="livro" data-livro="entre-o-que-fui" tabindex="0" role="button">
-      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=85')">
-        <h3>Entre o que Fui<br>e o que Ficou</h3>
-      </div>
-      <p>Poemas e escritos — Beno Arraes.</p>
-    </article>
 
   </div>
 </section>
@@ -957,6 +1006,11 @@ footer::before {
 
     <h2 id="titulo-modal">Título da obra</h2>
 
+    <div id="cabecalho-coletanea">
+      <p class="autor">Beno Arraes</p>
+      <p class="descricao">Poemas e escritos</p>
+      <img src="capa-entre-o-que-fui.jpg" alt="Floresta outonal iluminada, capa da coletânea Entre o que Fui e o que Ficou">
+    </div>
     <div class="poema" id="texto-modal"></div>
 
     <button class="fechar" id="botao-fechar" type="button">
@@ -1247,7 +1301,25 @@ function abrirLivro(id) {
   if (!obra) return;
 
   tituloModal.textContent = obra.titulo;
-  textoModal.textContent = obra.texto;
+  const cabecalhoColetanea = document.getElementById("cabecalho-coletanea");
+  if (id === "entre-o-que-fui") {
+    cabecalhoColetanea.style.display = "block";
+    const texto = obra.texto;
+    const partes = texto.split("❦ ✧ ❦");
+    const introducao = partes[0].replace(/^Beno Arraes\s*Poemas e escritos\s*/,"").trim();
+    const poemas = partes[1].trim();
+    const blocos = poemas.split(/\n(?=\d+\. )/);
+    textoModal.innerHTML =
+      '<p class="introducao-coletanea">' + introducao.replace(/\n\n/g,"<br><br>") + '</p>' +
+      blocos.map(bloco => {
+        const linhas = bloco.trim().split("\n");
+        const titulo = linhas.shift().replace(/^\d+\.\s*/,"");
+        return '<section class="poema-item"><h3>' + titulo + '</h3><p>' + linhas.join("\n") + '</p></section>';
+      }).join("");
+  } else {
+    cabecalhoColetanea.style.display = "none";
+    textoModal.textContent = obra.texto;
+  }
 
   modal.classList.add("aberto");
   document.body.style.overflow = "hidden";

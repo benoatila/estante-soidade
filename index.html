@@ -469,29 +469,64 @@ footer p {
   margin-bottom: 30px;
 }
 
-#texto-modal .introducao-coletanea { text-align: left; margin: 0 0 55px; line-height: 1.9; font-style: normal; color: var(--creme); }
+#texto-modal .introducao-coletanea { display: none; }
 #cabecalho-coletanea {
   display: none;
-  margin: 0 auto 38px;
+  position: relative;
+  isolation: isolate;
+  min-height: 560px;
+  margin: 0 auto 58px;
+  padding: 55px 30px 42px;
   text-align: center;
-}
-#cabecalho-coletanea img {
-  display: block;
-  width: min(100%, 520px);
-  max-height: 650px;
-  object-fit: cover;
-  margin: 25px auto;
-  border: 5px solid var(--ouro);
+  overflow: hidden;
+  border: 5px double var(--ouro);
+  outline: 1px solid var(--ouro2);
+  outline-offset: 5px;
   box-shadow: 0 12px 30px #0008;
+  background-image: linear-gradient(180deg, #101b16a8 0%, #101b16c9 55%, #101b16ed 100%), url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=90');
+  background-size: cover;
+  background-position: center;
+}
+#cabecalho-coletanea::before,
+#cabecalho-coletanea::after {
+  content: "❦";
+  position: absolute;
+  z-index: -1;
+  color: var(--ouro2);
+  font-size: 34px;
+  text-shadow: 0 2px 8px #000;
+}
+#cabecalho-coletanea::before { top: 16px; left: 18px; }
+#cabecalho-coletanea::after { bottom: 14px; right: 18px; transform: rotate(180deg); }
+#cabecalho-coletanea #titulo-modal-capa {
+  font-size: clamp(34px, 6vw, 48px);
+  line-height: 1.35;
+  color: #f5e5c5;
+  text-shadow: 0 3px 12px #000;
+  margin: 25px auto 30px;
 }
 #cabecalho-coletanea .autor {
   color: var(--ouro2);
-  font-size: 23px;
-  margin-top: 8px;
+  font-size: 25px;
+  margin: 8px 0 10px;
 }
 #cabecalho-coletanea .descricao {
   font-style: italic;
   color: var(--papel);
+  font-size: 21px;
+  margin-bottom: 34px;
+}
+#cabecalho-coletanea .introducao-coletanea {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 24px 22px;
+  color: var(--creme);
+  background: #101b16c9;
+  border-top: 1px solid var(--ouro2);
+  border-bottom: 1px solid var(--ouro2);
+  text-align: left;
+  line-height: 1.85;
+  white-space: pre-line;
 }
 .poema-item {
   margin: 0 0 65px;
@@ -813,6 +848,19 @@ footer::before {
   max-width: calc(100vw - 30px);
 }
 
+
+@media (max-width: 600px) {
+  #cabecalho-coletanea {
+    min-height: 520px;
+    padding: 48px 18px 35px;
+    background-position: center;
+  }
+  #cabecalho-coletanea .introducao-coletanea {
+    padding: 18px 15px;
+    font-size: 18px;
+  }
+}
+
 </style>
 </head>
 
@@ -901,7 +949,7 @@ footer::before {
   <div class="livros">
 
     <article class="livro" data-livro="entre-o-que-fui" tabindex="0" role="button">
-      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('capa-entre-o-que-fui.jpg')">
+      <div class="capa" style="background-image:linear-gradient(#17251a33,#17251a88),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=90')">
         <h3>Entre o que Fui<br>e o que Ficou</h3>
       </div>
       <p>Poemas e escritos — Beno Arraes.</p>
@@ -1007,9 +1055,10 @@ footer::before {
     <h2 id="titulo-modal">Título da obra</h2>
 
     <div id="cabecalho-coletanea">
+      <h2 id="titulo-modal-capa">Entre o que Fui e o que Ficou</h2>
       <p class="autor">Beno Arraes</p>
       <p class="descricao">Poemas e escritos</p>
-      <img src="capa-entre-o-que-fui.jpg" alt="Floresta outonal iluminada, capa da coletânea Entre o que Fui e o que Ficou">
+      <p class="introducao-coletanea"></p>
     </div>
     <div class="poema" id="texto-modal"></div>
 
@@ -1292,6 +1341,7 @@ Lembra-te d'Aquele que te criou, rende graças pela rotina apressada e rememora 
 
 const modal = document.getElementById("modal");
 const tituloModal = document.getElementById("titulo-modal");
+const tituloModalCapa = document.getElementById("titulo-modal-capa");
 const textoModal = document.getElementById("texto-modal");
 const botaoFechar = document.getElementById("botao-fechar");
 
@@ -1301,16 +1351,18 @@ function abrirLivro(id) {
   if (!obra) return;
 
   tituloModal.textContent = obra.titulo;
+  tituloModalCapa.textContent = obra.titulo;
   const cabecalhoColetanea = document.getElementById("cabecalho-coletanea");
   if (id === "entre-o-que-fui") {
     cabecalhoColetanea.style.display = "block";
+    tituloModal.style.display = "none";
     const texto = obra.texto;
     const partes = texto.split("❦ ✧ ❦");
     const introducao = partes[0].replace(/^Beno Arraes\s*Poemas e escritos\s*/,"").trim();
     const poemas = partes[1].trim();
+    cabecalhoColetanea.querySelector(".introducao-coletanea").textContent = introducao;
     const blocos = poemas.split(/\n(?=\d+\. )/);
     textoModal.innerHTML =
-      '<p class="introducao-coletanea">' + introducao.replace(/\n\n/g,"<br><br>") + '</p>' +
       blocos.map(bloco => {
         const linhas = bloco.trim().split("\n");
         const titulo = linhas.shift().replace(/^\d+\.\s*/,"");
@@ -1318,6 +1370,7 @@ function abrirLivro(id) {
       }).join("");
   } else {
     cabecalhoColetanea.style.display = "none";
+    tituloModal.style.display = "block";
     textoModal.textContent = obra.texto;
   }
 
